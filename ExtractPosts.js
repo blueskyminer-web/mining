@@ -40,7 +40,7 @@ function LoadTheArchive(TotalFeed) {
                 }
             }
 
-            //  extract teh summary field ... need to cut out th ejavascript sections
+            //  extract the summary field ... need to cut out the javascript sections
             let ThisPostSummary = ThisPost.summary.$t;
             if (ThisPostSummary.includes("//")) {
                 ThisPostSummary = ThisPostSummary.substring(0, ThisPostSummary.indexOf("//"))
@@ -63,23 +63,33 @@ function LoadTheArchive(TotalFeed) {
             for (let TagNum = 0; TagNum < NumTags; TagNum++) {
                 ThisTag = ThisPost.category[TagNum].term;
                 if (ThisTag == "@Day") {
-                    ThisWalkTag = "Solo " + IndexType;
+                    ThisWalkTag = "Day " + IndexType;
                 } else if (ThisTag == "@Meet") {
                     ThisWalkTag = "Meet " + IndexType;
                 } else if (ThisTag == "@Group") {
                     ThisWalkTag = "Group " + IndexType;
+                } else if (ThisTag == "@Family") {
+                    ThisWalkTag = "Family " + IndexType;
+                } else if (ThisTag == "@Team") {
+                    ThisWalkTag = "Team " + IndexType;
+                } else if (ThisTag == "@Solo") {
+                    ThisWalkTag = "Solo " + IndexType;
+                } else if (ThisTag == "@Couple") {
+                    ThisWalkTag = "Couple " + IndexType;
                 } else if (ThisTag == "@Break") {
                     ThisWalkTag = "Short Break " + IndexType;
-                } else if (ThisTag == "@Holiday") {
-                    ThisWalkTag = "Holiday " + IndexType;
-                } else if (ThisTag == "Ski Tour") {
-                    ThisWalkTag = "Ski Tour " + IndexType;
-                } else if (ThisTag == "Mountaineering") {
-                    ThisWalkTag = "Mountaineering " + IndexType;
-                } else if (ThisTag == "Rock Climbing") {
-                    ThisWalkTag = "Rock Climbing " + IndexType;
-                } else if (ThisTag == "ski") {
-                    ThisWalkTag = "Ski " + IndexType;
+               // } else if (ThisTag == "!Ski Tour") {
+               //     ThisWalkTag = "Ski Tour " + IndexType;
+               // } else if (ThisTag == "!Ski Mountaineering") {
+               //     ThisWalkTag = "Ski Mountaineering " + IndexType;
+               // } else if (ThisTag == "!Ski Tour") {
+               //     ThisWalkTag = "Ski Tour " + IndexType;
+               // } else if (ThisTag == "!Mountaineering") {
+               //     ThisWalkTag = "Mountaineering " + IndexType;
+               // } else if (ThisTag == "!Rock Climbing") {
+               //     ThisWalkTag = "Rock Climbing " + IndexType;
+               // } else if (ThisTag == "!Ski") {
+               //     ThisWalkTag = "Ski " + IndexType;
                 } else if (ThisTag == "@Trip") {
                     if (IndexType == "Walk") {
                         ThisWalkTag = "Trip " + IndexType;
@@ -98,8 +108,15 @@ function LoadTheArchive(TotalFeed) {
                         ThisPostDays = "";
                         ThisPostMonth = 0;
                     }
+                } else if (ThisTag.substring(0, 1) == "!") {
+                    ThisWalkTag = ThisTag.substring(1,15) + IndexType;
+                    // this is type of detail
                 } else if (ThisTag.substring(0, 1) == "*") {
-                    ///  ignore
+                    ///  ignore who with
+                } else if (ThisTag.substring(0, 1) == "~") {
+                    ///  ignore as long distance path name
+                } else if (ThisTag.substring(0, 1) == "#") {
+                    ///  ignore as year
                 } else if (ThisTag > 1959) {
                     ///  ignore as in the search criteria
                 } else if (ThisTag == "Summary") {
@@ -108,18 +125,26 @@ function LoadTheArchive(TotalFeed) {
                     } else {
                         // ignore
                     }
-                } else if (ThisTag == "Walk") {
-                    ///  ignore as in the Search Criteria
-                } else if (ThisTag == "Index") {
-                    ///  ignore as in the Search Criteria
-                } else if (ThisTag == "AAC") {
-                    ///  ignore as group name
-                } else if (ThisTag == "BOC") {
-                    ///  ignore as group name
-                } else if (ThisTag == "WACT") {
-                    ///  ignore as group name
-                } else if (ThisTag == "Old Farts") {
-                    ///  ignore as group name
+                } else if (ThisTag == "%Summary") {
+                    if (IndexType == "Walk") {
+                        AddThis = "No";
+                    } else {
+                        // ignore
+                    }
+                } else if (ThisTag.substring(0, 1) == "%") {
+                    ///  ignore as definition of entry
+//                } else if (ThisTag == "Walk") {
+//                    ///  ignore as in the Search Criteria
+//                } else if (ThisTag == "Index") {
+//                    ///  ignore as in the Search Criteria
+//                } else if (ThisTag == "AAC") {
+//                    ///  ignore as group name
+//                } else if (ThisTag == "BOC") {
+//                    ///  ignore as group name
+//                } else if (ThisTag == "WACT") {
+//                    ///  ignore as group name
+//                } else if (ThisTag == "Old Farts") {
+//                    ///  ignore as group name
                 } else {
 
                     if (ThisPostTags == "") {
