@@ -109,7 +109,7 @@ function LoadTheArchive(TotalFeed) {
                         ThisPostMonth = 0;
                     }
                 } else if (ThisTag.substring(0, 1) == "!") {
-                    ThisWalkTag = ThisTag + IndexType;
+                    ThisWalkTag = ThisTag.substring(1,15) + IndexType;
                     // this is type of detail
                 } else if (ThisTag.substring(0, 1) == "*") {
                     ///  ignore who with
